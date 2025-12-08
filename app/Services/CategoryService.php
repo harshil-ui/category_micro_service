@@ -10,7 +10,9 @@ class CategoryService
 {
     public function displayCategory()
     {
-        return Category::select('id', 'name')->get()->toArray();
+        return Category::select('id', 'title', 'image', 'icon', 'has_subdata')
+                        ->where(['parent_id' => 0, 'status' => 1])
+                        ->get()->toArray();
     }
 
     public function displaySubCategory($category_id)

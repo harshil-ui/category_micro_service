@@ -19,7 +19,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::controller(CategoryServiceController::class)->group(function(){
+Route::controller(CategoryServiceController::class)->group(function() {
     Route::get('get-category', 'listCategory')->name('category.index');
 
     Route::get('get-sub-category/{id}', 'listSubCategory')->name('sub.category.index');

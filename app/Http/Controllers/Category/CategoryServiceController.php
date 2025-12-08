@@ -3,40 +3,31 @@
 namespace App\Http\Controllers\Category;
 
 use App\Http\Controllers\Controller;
+use App\Repositories\Category\CategoryRepositoryInterface;
+use App\Repositories\SubCategory\SubCategoryRepositoryInterface;
 use App\Services\CategoryService;
-use Illuminate\Http\Request;
 
 class CategoryServiceController extends Controller
 {
-    public function __construct(private CategoryService $categoryService) {}
+    public function __construct(public CategoryRepositoryInterface $categoryService, public SubCategoryRepositoryInterface $subCategory) {}
 
     public function listCategory()
     {
-        return response()->json(
-            [
-                'status' => true,
-                'data' => $this->categoryService->displayCategory(),
-            ]
-        );
+        return $this->categoryService->get();
     }
 
     public function listSubCategory($id)
     {
-        return response()->json(
-            [
-                'status' => true,
-                'data' => $this->categoryService->displaySubCategory($id),
-            ]
-        );
+        return $this->subCategory->get($id);
     }
 
     public function listProducts($id)
     {
-        return response()->json(
-            [
-                'status' => true,
-                'data' => $this->categoryService->displayProducts($id),
-            ]
-        );
+        // return response()->json(
+        //     [
+        //         'status' => true,
+        //         'data' => $this->categoryService->displayProducts($id),
+        //     ]
+        // );
     }
 }
