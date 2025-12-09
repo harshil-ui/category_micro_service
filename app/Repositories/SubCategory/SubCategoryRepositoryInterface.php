@@ -9,4 +9,6 @@ interface SubCategoryRepositoryInterface
     public function root($subCategoryId);
 
     public function slug($slug);
+
+    public function subCategorySlug($slug);
 }

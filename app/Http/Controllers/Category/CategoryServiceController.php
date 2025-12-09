@@ -40,4 +40,8 @@ class CategoryServiceController extends Controller
     {
         return $this->subCategory->slug($slug);
     }
+
+    public function categoryBySlug($slug) {
+        return $this->subCategory->subCategorySlug($slug);
+    }
 }

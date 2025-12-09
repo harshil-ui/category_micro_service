@@ -21,4 +21,9 @@ class SubCategoryRepository implements SubCategoryRepositoryInterface
     {
         return Category::find($slug);
     }
+
+    public function subCategorySlug($slug)
+    {
+        return Category::where('id', $slug)->first();
+    }
 }

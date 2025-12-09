@@ -28,5 +28,7 @@ Route::controller(CategoryServiceController::class)->group(function() {
 
     Route::get('categories/{categorySlug}/sub-categories', 'getCategorySlug')->name('sub.category.slug');
 
+    Route::get('category/{slug}', 'categoryBySlug')->name('category.slug');
+
     // Route::get('get-products/{id}', 'listProducts')->name('product.index');
 });
