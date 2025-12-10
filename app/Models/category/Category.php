@@ -25,4 +25,14 @@ class Category extends Model
     {
         return $this->hasMany(self::class, 'parent_id');
     }
+
+    public function getTopSecondRootParentCategory($category)
+    {
+        if (
+            $category->parent_id == '0' || $category->getParentCategory()->parent_id == '0'
+        ) {
+            return $category;
+        }
+        return $this->getTopSecondRootParentCategory($category->getParentCategory());
+    }
 }

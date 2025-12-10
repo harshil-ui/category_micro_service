@@ -8,13 +8,22 @@ class SubCategoryRepository implements SubCategoryRepositoryInterface
 {
     public function get($categoryId)
     {
-        $category = Category::with(['subCategory.subSubCategory:id,slug,parent_id'])->find($categoryId);
+        return Category::with(['subCategory.subSubCategory:id,slug,parent_id'])->find($categoryId);
+    }
 
-        // return response()->json([
-        //     'status' => 1,
-        //     'category' => $category, // This is the Eloquent Model instance
-        // ], 200);
+    public function root($subCategoryId)
+    {
+        $subCategory = Category::find($subCategoryId);
+        return $subCategory->getTopSecondRootParentCategory($subCategory);
+    }
 
-        return $category;
+    public function slug($slug)
+    {
+        return Category::find($slug);
+    }
+
+    public function subCategorySlug($slug)
+    {
+        return Category::where('id', $slug)->first();
     }
 }

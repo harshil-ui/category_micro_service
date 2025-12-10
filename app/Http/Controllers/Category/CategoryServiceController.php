@@ -30,4 +30,18 @@ class CategoryServiceController extends Controller
         //     ]
         // );
     }
+
+    public function getSubCategoryRoot($id)
+    {
+        return $this->subCategory->root($id);
+    }
+
+    public function getCategorySlug($slug)
+    {
+        return $this->subCategory->slug($slug);
+    }
+
+    public function categoryBySlug($slug) {
+        return $this->subCategory->subCategorySlug($slug);
+    }
 }
