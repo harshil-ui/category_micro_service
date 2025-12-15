@@ -8,7 +8,7 @@ class SubCategoryRepository implements SubCategoryRepositoryInterface
 {
     public function get($categoryId)
     {
-        return Category::with(['subCategory.subSubCategory:id,slug,parent_id'])->find($categoryId);
+        return Category::with(['subCategory.subSubCategory'])->find($categoryId);
     }
 
     public function root($subCategoryId)

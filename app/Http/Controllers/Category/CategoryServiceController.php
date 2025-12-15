@@ -41,7 +41,18 @@ class CategoryServiceController extends Controller
         return $this->subCategory->slug($slug);
     }
 
-    public function categoryBySlug($slug) {
+    public function categoryBySlug($slug)
+    {
         return $this->subCategory->subCategorySlug($slug);
+    }
+
+    public function getTopRoot($categoryId)
+    {
+        return $this->categoryService->getTopRootParent($categoryId);
+    }
+
+    public function getTopRootSlug($id)
+    {
+        return $this->categoryService->getTopRootParentSlug($id);
     }
 }
