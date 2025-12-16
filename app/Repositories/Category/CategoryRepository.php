@@ -3,6 +3,7 @@
 namespace App\Repositories\Category;
 
 use App\Models\category\Category;
+use Illuminate\Support\Facades\Cache;
 
 class CategoryRepository implements CategoryRepositoryInterface
 {
@@ -36,5 +37,16 @@ class CategoryRepository implements CategoryRepositoryInterface
             return $category;
         }
         return $this->getTopRootParentSlug($category->getParentCategory());
+    }
+
+    public function list()
+    {
+        return Cache::remember('categories', now()->addDays(15), function () {
+            return Category::with('subCategory')
+                ->select('id', 'title', 'image', 'icon', 'has_subdata', 'slug')
+                ->where('status', 1)
+                ->where('parent_id', '0')
+                ->get();
+        });
     }
 }

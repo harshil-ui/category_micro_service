@@ -9,4 +9,6 @@ interface CategoryRepositoryInterface
     public function getTopRootParent($id);
 
     public function getTopRootParentSlug($id);
+
+    public function list();
 }

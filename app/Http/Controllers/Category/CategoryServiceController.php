@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Category;
 use App\Http\Controllers\Controller;
 use App\Repositories\Category\CategoryRepositoryInterface;
 use App\Repositories\SubCategory\SubCategoryRepositoryInterface;
-use App\Services\CategoryService;
 
 class CategoryServiceController extends Controller
 {
@@ -54,5 +53,10 @@ class CategoryServiceController extends Controller
     public function getTopRootSlug($id)
     {
         return $this->categoryService->getTopRootParentSlug($id);
+    }
+
+    public function categoryList()
+    {
+        return $this->categoryService->list();
     }
 }

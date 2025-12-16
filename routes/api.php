@@ -33,4 +33,6 @@ Route::controller(CategoryServiceController::class)->group(function() {
     Route::get('get-top-root-parent-category/{category}', 'getTopRoot')->name('top.root');
 
     Route::get('get-top-root-parent-category-slug/{catogry}', 'getTopRootSlug')->name('top.root.slug');
+
+    Route::get('get-category-list', 'categoryList')->name('category.list');
 });
